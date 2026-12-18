@@ -1,0 +1,29 @@
+goos: linux
+goarch: amd64
+pkg: github.com/jayyyyqwq/tallyd/bench
+cpu: AMD Ryzen 7 7730U with Radeon Graphics
+                                    │ ./bench/results/2026-12-09-linux.txt │
+                                    │                sec/op                │
+Post/read-committed/accounts=2-2                              2.866m ± 17%
+Post/read-committed/accounts=1000-2                           1.986m ± 12%
+Post/serializable/accounts=2-2                                4.170m ± 17%
+Post/serializable/accounts=1000-2                             2.010m ± 10%
+geomean                                                       2.628m
+
+                                    │ ./bench/results/2026-12-09-linux.txt │
+                                    │               busy/op                │
+Post/read-committed/accounts=2-2                              0.000 ± 0%
+Post/read-committed/accounts=1000-2                           0.000 ± 0%
+Post/serializable/accounts=2-2                                0.000 ± 0%
+Post/serializable/accounts=1000-2                             0.000 ± 0%
+geomean                                                                  ¹
+¹ summaries must be >0 to compute geomean
+
+                                    │ ./bench/results/2026-12-09-linux.txt │
+                                    │              retries/op              │
+Post/read-committed/accounts=2-2                            0.000 ±   0%
+Post/read-committed/accounts=1000-2                         0.000 ±   0%
+Post/serializable/accounts=2-2                             146.5m ±  26%
+Post/serializable/accounts=1000-2                          32.45m ± 114%
+geomean                                                                  ¹
+¹ summaries must be >0 to compute geomean

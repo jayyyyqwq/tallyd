@@ -1,0 +1,46 @@
+goos: windows
+goarch: amd64
+pkg: github.com/jayyyyqwq/tallyd/bench
+cpu: AMD Ryzen 7 7730U with Radeon Graphics
+BenchmarkPost/read-committed/accounts=2-16         	    2508	   1612111 ns/op	         0 busy/op	         0 retries/op
+BenchmarkPost/read-committed/accounts=2-16         	    2190	   1536232 ns/op	         0 busy/op	         0 retries/op
+BenchmarkPost/read-committed/accounts=2-16         	    2371	   1419583 ns/op	         0 busy/op	         0 retries/op
+BenchmarkPost/read-committed/accounts=2-16         	    2421	   1638715 ns/op	         0 busy/op	         0 retries/op
+BenchmarkPost/read-committed/accounts=2-16         	    1945	   1641190 ns/op	         0 busy/op	         0 retries/op
+BenchmarkPost/read-committed/accounts=10-16        	    5950	    596251 ns/op	         0 busy/op	         0 retries/op
+BenchmarkPost/read-committed/accounts=10-16        	    6080	    555215 ns/op	         0 busy/op	         0 retries/op
+BenchmarkPost/read-committed/accounts=10-16        	    5844	    564380 ns/op	         0 busy/op	         0 retries/op
+BenchmarkPost/read-committed/accounts=10-16        	    5812	    564744 ns/op	         0 busy/op	         0 retries/op
+BenchmarkPost/read-committed/accounts=10-16        	    5974	    550302 ns/op	         0 busy/op	         0 retries/op
+BenchmarkPost/read-committed/accounts=100-16       	   13152	    236168 ns/op	         0 busy/op	         0 retries/op
+BenchmarkPost/read-committed/accounts=100-16       	   15794	    227424 ns/op	         0 busy/op	         0 retries/op
+BenchmarkPost/read-committed/accounts=100-16       	   15644	    231188 ns/op	         0 busy/op	         0 retries/op
+BenchmarkPost/read-committed/accounts=100-16       	   12782	    264956 ns/op	         0 busy/op	         0 retries/op
+BenchmarkPost/read-committed/accounts=100-16       	   15757	    226987 ns/op	         0 busy/op	         0 retries/op
+BenchmarkPost/read-committed/accounts=1000-16      	   17109	    209843 ns/op	         0 busy/op	         0 retries/op
+BenchmarkPost/read-committed/accounts=1000-16      	   16422	    216276 ns/op	         0 busy/op	         0 retries/op
+BenchmarkPost/read-committed/accounts=1000-16      	   14409	    212218 ns/op	         0 busy/op	         0 retries/op
+BenchmarkPost/read-committed/accounts=1000-16      	   13576	    228270 ns/op	         0 busy/op	         0 retries/op
+BenchmarkPost/read-committed/accounts=1000-16      	   16990	    212847 ns/op	         0 busy/op	         0 retries/op
+BenchmarkPost/serializable/accounts=2-16           	    2590	   1308207 ns/op	         0.05869 busy/op	         0.6969 retries/op
+BenchmarkPost/serializable/accounts=2-16           	    2421	   1342071 ns/op	         0.05783 busy/op	         0.7266 retries/op
+BenchmarkPost/serializable/accounts=2-16           	    2894	   1237617 ns/op	         0.05529 busy/op	         0.6524 retries/op
+BenchmarkPost/serializable/accounts=2-16           	    2500	   1218082 ns/op	         0.05280 busy/op	         0.6532 retries/op
+BenchmarkPost/serializable/accounts=2-16           	    2797	   1210698 ns/op	         0.05291 busy/op	         0.6897 retries/op
+BenchmarkPost/serializable/accounts=10-16          	    2892	   1149652 ns/op	         0.01314 busy/op	         1.251 retries/op
+BenchmarkPost/serializable/accounts=10-16          	    2916	   1159584 ns/op	         0.01063 busy/op	         1.336 retries/op
+BenchmarkPost/serializable/accounts=10-16          	    2848	   1117084 ns/op	         0.009129 busy/op	         1.341 retries/op
+BenchmarkPost/serializable/accounts=10-16          	    2990	   1152751 ns/op	         0.01371 busy/op	         1.347 retries/op
+BenchmarkPost/serializable/accounts=10-16          	    2640	   1149554 ns/op	         0.01364 busy/op	         1.316 retries/op
+BenchmarkPost/serializable/accounts=100-16         	    3822	    837270 ns/op	         0.003140 busy/op	         1.039 retries/op
+BenchmarkPost/serializable/accounts=100-16         	    3889	    842494 ns/op	         0.001800 busy/op	         1.054 retries/op
+BenchmarkPost/serializable/accounts=100-16         	    3789	   1033657 ns/op	         0.03009 busy/op	         0.8609 retries/op
+BenchmarkPost/serializable/accounts=100-16         	    3930	    842176 ns/op	         0.002545 busy/op	         1.053 retries/op
+BenchmarkPost/serializable/accounts=100-16         	    3939	    855546 ns/op	         0.003046 busy/op	         1.057 retries/op
+BenchmarkPost/serializable/accounts=1000-16        	    4270	    794166 ns/op	         0.002342 busy/op	         1.026 retries/op
+BenchmarkPost/serializable/accounts=1000-16        	    4048	    806534 ns/op	         0.002717 busy/op	         0.9943 retries/op
+BenchmarkPost/serializable/accounts=1000-16        	    3639	    844339 ns/op	         0.003847 busy/op	         1.024 retries/op
+BenchmarkPost/serializable/accounts=1000-16        	    4263	    811430 ns/op	         0.002111 busy/op	         0.9941 retries/op
+BenchmarkPost/serializable/accounts=1000-16        	    4184	    840073 ns/op	         0.001912 busy/op	         1.012 retries/op
+PASS
+ok  	github.com/jayyyyqwq/tallyd/bench	262.886s

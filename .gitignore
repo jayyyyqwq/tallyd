@@ -1,0 +1,10 @@
+.env
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+*.log
+*.sqlite
+*.audit.jsonl
+*.fail

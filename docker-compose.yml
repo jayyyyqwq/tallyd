@@ -1,0 +1,38 @@
+# Local development stack.
+#   docker compose up -d postgres      database only (what the tests use)
+#   docker compose up --build          database and the API on :8080
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tallyd
+      POSTGRES_PASSWORD: tallyd
+      POSTGRES_DB: tallyd
+    ports:
+      - "127.0.0.1:54329:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tallyd -d tallyd"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  tallyd:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://tallyd:tallyd@postgres:5432/tallyd?sslmode=disable
+      LISTEN_ADDR: ":8080"
+    ports:
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  pgdata:

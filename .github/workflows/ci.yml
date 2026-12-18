@@ -1,0 +1,77 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: tallyd
+          POSTGRES_PASSWORD: tallyd
+          POSTGRES_DB: tallyd
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tallyd -d tallyd"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      CI: "true"
+      TALLYD_TEST_DATABASE_URL: postgres://tallyd:tallyd@localhost:5432/tallyd?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: gofmt
+        run: test -z "$(gofmt -l .)"
+      - name: vet
+        run: go vet ./...
+      - name: staticcheck
+        run: go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...
+      - name: govulncheck
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+      - name: test (read committed)
+        run: go test -race -cover -count=1 ./...
+      - name: test (serializable)
+        run: go test -race -count=1 ./internal/ledger/
+        env:
+          TALLYD_TEST_ISOLATION: serializable
+
+  bench-smoke:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: tallyd
+          POSTGRES_PASSWORD: tallyd
+          POSTGRES_DB: tallyd
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tallyd -d tallyd"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      CI: "true"
+      TALLYD_TEST_DATABASE_URL: postgres://tallyd:tallyd@localhost:5432/tallyd?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      # A few iterations only: this proves the benchmark still runs, it does not measure anything.
+      - name: benchmark smoke run
+        run: go test -run '^$' -bench . -benchtime 50x ./bench
